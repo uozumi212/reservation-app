@@ -1,0 +1,95 @@
+<% if user_signed_in? %>
+  <div class="flex justify-between">
+    <button class="text-2xl text-blue-500 cursor-pointer" type="button" onclick="history.back()">戻る</button>
+    <%= link_to '編集', edit_room_path(@room), class: "text-blue-500 text-2xl" %>
+  </div>
+<% end %>
+
+
+<div class="mx-auto max-w-4xl mt-2">
+  <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-orange-50 shadow-lg">
+    <% if @room.image.attached? %>
+      <%= image_tag @room.image,
+            alt: @room.name,
+            class: "h-80 w-full object-cover" %>
+    <% else %>
+      <%= image_tag "default_hotel.jpg",
+            alt: "施設画像",
+            class: "h-80 w-full bg-zinc-100 object-cover" %>
+    <% end %>
+
+    <div class="p-8">
+      <h1 class="mt-2 text-3xl font-bold text-zinc-950">
+        <%= @room.name %>
+      </h1>
+
+      <dl class="mt-8 space-y-4">
+        <div>
+          <dd class="mt-1 text-zinc-800">
+            <%= @room.description.presence || "説明はありません" %>
+          </dd>
+        </div>
+
+        <div>
+          <dd class="mt-1 text-4xl font-semibold text-red-400">
+            <%= number_to_currency(@room.price, unit: "¥", format: "%u%n", precision: 0 ) %>
+          </dd>
+        </div>
+
+        <div>
+          <dd class="mt-1 text-zinc-800">
+            <%= @room.address %>
+          </dd>
+        </div>
+      </dl>
+
+      <% if user_signed_in? %>
+        <div class="mt-2 w-3/4 bg-white">
+          <%= form_with model: [@room, @reservation],
+                        url: confirm_room_reservations_path(@room),
+                        method: :post,
+                        data: { turbo: false },
+                        class: "grid grid-cols-1 gap-4 p-4 sm:grid-cols-3" do |f| %>
+
+            <div>
+              <%= f.label :checkin_at, "チェックイン",
+                    class: "mb-2 block text-sm font-medium text-zinc-700" %>
+
+              <%= f.date_field :checkin_at,
+                    min: Date.current,
+                    class: "h-10 rounded border border-gray-300" %>
+            </div>
+
+            <div>
+              <%= f.label :checkout_at, "チェックアウト",
+                    min: Date.current,
+                    class: "mb-2 block text-sm font-medium text-zinc-700" %>
+
+              <%= f.date_field :checkout_at,
+                    class: "h-10 rounded border border-gray-300" %>
+            </div>
+
+            <div>
+              <%= f.label :guest_count, "人数",
+                    class: "mb-2 block text-sm font-medium text-zinc-700" %>
+
+              <%= f.number_field :guest_count,
+                    min: 1,
+                    class: "pl-2 h-10 w-20 rounded border border-gray-300" %>
+            </div>
+
+            <div class="sm:col-span-3">
+              <%= f.submit "予約内容を確認する",
+                    class: "block w-3/4 mx-auto rounded-lg border border-red-300 bg-orange-500 px-4 py-4 text-center font-semibold text-white transition hover:bg-orange-600" %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <%= link_to "ログインする",
+              new_user_session_path,
+              class: "mt-8 block w-3/4 mx-auto rounded-lg bg-orange-500 px-4 py-6 text-center font-semibold text-white" %>
+      <% end %>
+
+    </div>
+  </div>
+</div>
