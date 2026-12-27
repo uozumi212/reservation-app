@@ -1,5 +1,5 @@
 class RoomsController < ApplicationController
-  before_action :authenticate_user!, excect: [:index, :search, :show]
+  before_action :authenticate_user!, except: [:index, :search, :show]
   before_action :set_room, only: [:show]
   before_action :set_owned_room, only: [:edit, :update, :destroy]
 
@@ -9,14 +9,29 @@ class RoomsController < ApplicationController
 
   def search
     @search_area = params[:area].to_s.strip
+    @search_keyword = params[:keyword].to_s.strip
 
-    @rooms = if @search_area.blank?
-               Room.order(created_at: :desc)
-             else
-               area = Room.sanitize_sql_like(@search_area)
-               Room.where("address LIKE ?", "%#{area}%").order(created_at: :desc)
-             end
+    @rooms = Room.all
 
+    if @search_area.present?
+      area = Room.sanitize_sql_like(@search_area)
+
+      @rooms = @rooms.where(
+        "address LIKE ?",
+        "%#{area}%"
+      )
+    end
+
+    if @search_keyword.present?
+      keyword = Room.sanitize_sql_like(@search_keyword)
+
+      @rooms = @rooms.where(
+        "name LIKE :keyword OR description LIKE :keyword",
+        keyword: "%#{keyword}%"
+      )
+    end
+
+    @rooms = @rooms.order(created_at: :desc)
     @rooms_count = @rooms.count
 
     render :index

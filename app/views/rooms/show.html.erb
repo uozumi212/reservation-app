@@ -1,10 +1,16 @@
-<% if user_signed_in? %>
-  <div class="flex justify-between">
-    <button class="text-2xl text-blue-500 cursor-pointer" type="button" onclick="history.back()">戻る</button>
-    <%= link_to '編集', edit_room_path(@room), class: "text-blue-500 text-2xl" %>
-  </div>
-<% end %>
+<% content_for :main_class, "px-4 pb-8" %>
 
+<div class="-mx-4">
+  <%= render "shared/search_header" %>
+</div>
+
+
+  <div class="flex justify-between mt-4">
+    <button class="text-2xl text-blue-500 cursor-pointer" type="button" onclick="history.back()">戻る</button>
+    <% if user_signed_in? %>
+      <%= link_to '編集', edit_room_path(@room), class: "text-blue-500 text-2xl" %>
+    <% end %>
+  </div>
 
 <div class="mx-auto max-w-4xl mt-2">
   <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-orange-50 shadow-lg">
@@ -19,32 +25,31 @@
     <% end %>
 
     <div class="p-8">
-      <h1 class="mt-2 text-3xl font-bold text-zinc-950">
+      <h1 class="text-3xl font-bold text-zinc-950">
         <%= @room.name %>
       </h1>
 
-      <dl class="mt-8 space-y-4">
+      <dl class="mt-4 space-y-4">
         <div>
-          <dd class="mt-1 text-zinc-800">
-            <%= @room.description.presence || "説明はありません" %>
-          </dd>
-        </div>
-
-        <div>
-          <dd class="mt-1 text-4xl font-semibold text-red-400">
-            <%= number_to_currency(@room.price, unit: "¥", format: "%u%n", precision: 0 ) %>
-          </dd>
-        </div>
-
-        <div>
-          <dd class="mt-1 text-zinc-800">
+          <dd class="mt-1 text-zinc-800 text-md">
             <%= @room.address %>
+          </dd>
+        </div>
+
+        <div>
+          <dd class="mt-1 text-zinc-800 text-xl">
+            <%= @room.description.presence %>
+          </dd>
+        </div>
+        <div>
+          <dd class="my-3 text-4xl font-semibold text-red-400">
+            <%= number_to_currency(@room.price, unit: "¥", format: "%u%n", precision: 0 ) %>
           </dd>
         </div>
       </dl>
 
       <% if user_signed_in? %>
-        <div class="mt-2 w-3/4 bg-white">
+        <div class="mt-2 w-full bg-white mx-auto">
           <%= form_with model: [@room, @reservation],
                         url: confirm_room_reservations_path(@room),
                         method: :post,
@@ -57,7 +62,7 @@
 
               <%= f.date_field :checkin_at,
                     min: Date.current,
-                    class: "h-10 rounded border border-gray-300" %>
+                    class: "w-full h-10 rounded border border-gray-300" %>
             </div>
 
             <div>
@@ -66,7 +71,7 @@
                     class: "mb-2 block text-sm font-medium text-zinc-700" %>
 
               <%= f.date_field :checkout_at,
-                    class: "h-10 rounded border border-gray-300" %>
+                    class: "w-full h-10 rounded border border-gray-300" %>
             </div>
 
             <div>
@@ -75,7 +80,7 @@
 
               <%= f.number_field :guest_count,
                     min: 1,
-                    class: "pl-2 h-10 w-20 rounded border border-gray-300" %>
+                    class: "w-full pl-2 h-10 w-20 rounded border border-gray-300" %>
             </div>
 
             <div class="sm:col-span-3">

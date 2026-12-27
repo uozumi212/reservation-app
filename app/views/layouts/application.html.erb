@@ -20,7 +20,7 @@
 
   <body class="flex min-h-screen flex-col bg-white text-zinc-900">
     <%= render "shared/header" %>
-    <main class="flex-1 px-4 py-8 sm:px-6 lg:px-8">
+    <main class="<%= content_for?(:main_class) ? yield(:main_class) : 'px-4 py-8' %>">
       <%= yield %>
     </main>
     <%= render "shared/footer" %>

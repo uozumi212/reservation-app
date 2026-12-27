@@ -1,0 +1,13 @@
+<div class="bg-gray-200 h-30 w-full flex items-center justify-center">
+    <%= form_with url: search_rooms_path, method: :get, local: true do |f| %>
+      <%= f.search_field :area,
+            value: @search_area || params[:area],
+            placeholder: "エリア名を入力",
+            class: 'mx-2 w-64 border border-zinc-300 bg-white px-3 py-2.5' %>
+      <%= f.search_field :keyword,
+            value: @search_keyword || params[:keyword],
+            placeholder: "キーワード名を入力",
+            class: 'w-64 mx-2 border border-zinc-300 bg-white px-3 py-2.5' %>
+      <%= f.submit '検索', method: :get, class: 'btn bg-orange-400 text-white px-7 py-2.5 cursor-pointer' %>
+    <% end %>
+</div>

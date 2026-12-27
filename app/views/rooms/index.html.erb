@@ -1,3 +1,10 @@
+<% content_for :main_class, "px-4 pb-8" %>
+
+<div class="-mx-4">
+  <%= render "shared/search_header" %>
+</div>
+
+
 <div class="mx-auto max-w-7xl px-4 py-4">
   <div class="mb-8 flex items-center justify-between">
     <h1 class="text-2xl font-bold text-zinc-900"><%= @rooms.count %><span class="ml-2 font-normal">件が見つかりました。</span></h1>
@@ -6,7 +13,7 @@
   <% if @rooms.any? %>
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       <% @rooms.each do |room| %>
-        <div class="flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-lg">
+        <div class="flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-orange-50 shadow-lg">
 
           <% if room.image.attached? %>
             <%= image_tag room.image,
@@ -19,19 +26,25 @@
           <% end %>
 
           <div class="flex flex-1 flex-col p-6">
-            <h2 class="mt-2 text-xl text-zinc-900">
+            <h2 class="text-2xl text-zinc-900">
                <%= link_to room_path(room) do %>
                 <%= room.name %>
                <% end %>
             </h2>
 
-            <p class="mt-4 line-clamp-3 text-sm text-zinc-700">
+            <div class="mt-2">
+              <p class="text-zinc-600 text-md">
+                <%= room.address.presence %>
+              </p>
+            </div>
+
+            <p class="mt-4 line-clamp-3 text-lg text-zinc-700">
               <%= room.description.presence %>
             </p>
 
             <div class="mt-5 space-y-3 text-md">
               <div>
-                <p class="text-lg font-semibold text-red-400">
+                <p class="text-2xl font-semibold text-red-400">
                   <%= number_to_currency(
                         room.price,
                         unit: "¥",
@@ -41,17 +54,12 @@
                 </p>
               </div>
 
-              <div>
-                <p class="text-zinc-800">
-                  <%= room.address.presence || "住所はありません" %>
-                </p>
-              </div>
             </div>
 
             <div class="mt-auto pt-6">
               <%= link_to "詳細はこちら",
                     room_path(room),
-                    class: "block rounded-lg border border-red-300 bg-orange-500 px-4 py-2 text-center font-semibold text-white transition" %>
+                    class: "block rounded-lg border border-red-300 bg-orange-500 px-4 py-4.5 text-center text-white transition" %>
             </div>
           </div>
         </div>
