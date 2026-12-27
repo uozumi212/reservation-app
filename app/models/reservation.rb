@@ -9,6 +9,17 @@ class Reservation < ApplicationRecord
   validate :checkin_at_must_be_today_or_later
   validate :checkout_at_must_be_after_checkin_at
 
+
+  def nights
+    return 0 if checkin_at.blank? || checkout_at.blank?
+
+    (checkout_at - checkin_at).to_i
+  end
+
+  def total_amount
+    room.price.to_i * nights * guest_count.to_i
+  end
+
   private
 
   # 予約のバリデーション
