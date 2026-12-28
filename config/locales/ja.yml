@@ -1,4 +1,8 @@
 ja:
+  devise:
+    registrations:
+      updated: "アカウントを更新しました"
+      signed_up: "アカウントを登録しました"
   activerecord:
     models:
       user: ユーザー

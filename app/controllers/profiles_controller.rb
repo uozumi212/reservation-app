@@ -15,6 +15,7 @@ class ProfilesController < ApplicationController
     if @user.update(profile_params)
       redirect_to profile_path, notice: "プロフィールを更新しました"
     else
+      flash.now[:alert] = "入力内容を確認してください"
       render :edit, status: :unprocessable_entity
     end
   end

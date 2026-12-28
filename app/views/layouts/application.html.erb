@@ -25,6 +25,9 @@
 
   <body class="flex min-h-screen flex-col bg-white text-zinc-900">
     <%= render "shared/header" %>
+
+      <%= render "shared/flash" %>
+
     <main class="<%= content_for?(:main_class) ? yield(:main_class) : 'px-4 py-8' %>">
       <%= yield %>
     </main>

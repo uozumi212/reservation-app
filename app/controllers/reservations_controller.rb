@@ -32,6 +32,7 @@ class ReservationsController < ApplicationController
       set_confirmation_price
       render :confirm
     else
+      flash.now[:alert] = "予約内容を確認してください"
       render "rooms/show", status: :unprocessable_entity
     end
   end
@@ -43,6 +44,7 @@ class ReservationsController < ApplicationController
     if @reservation.save
       redirect_to reservations_path, notice: "予約を受け付けました"
     else
+      flash.now[:alert] = "予約内容を確認してください"
       render :new, status: :unprocessable_entity
     end
   end

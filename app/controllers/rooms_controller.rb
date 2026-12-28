@@ -55,6 +55,7 @@ class RoomsController < ApplicationController
     if @room.save
       redirect_to @room, notice: "施設を登録しました"
     else
+      flash.now[:alert] = "入力内容を確認してください"
       render :new, status: :unprocessable_entity
     end
   end
