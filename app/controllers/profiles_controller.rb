@@ -5,11 +5,15 @@ class ProfilesController < ApplicationController
     @user = current_user
   end
 
+  def show
+    @user = current_user
+  end
+
   def update
     @user = current_user
 
     if @user.update(profile_params)
-      redirect_to account_path, notice: "プロフィールを更新しました"
+      redirect_to profile_path, notice: "プロフィールを更新しました"
     else
       render :edit, status: :unprocessable_entity
     end

@@ -8,7 +8,7 @@
   <% if @rooms.any? %>
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       <% @rooms.each do |room| %>
-        <div class="relative overflow-visible rounded-2xl border bg-white shadow">
+        <div class="relative overflow-visible rounded-2xl  bg-white shadow-lg">
           <%= link_to room_path(room), class: "block overflow-hidden rounded-t-2xl" do %>
             <% if room.image.attached? %>
               <%= image_tag room.image,

@@ -12,9 +12,9 @@
                             height: 32,
                             class: "h-8 w-8 rounded-full object-cover" %>
             <% else %>
-              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white font-bold text-black">
-                <%= current_user.name.to_s.first || "U" %>
-              </span>
+            <%= image_tag "default_avatar.jpg",
+                          class: "h-8 w-8 rounded-full object-cover",
+                          alt: "デフォルトアイコン" %>
             <% end %>
 
             <span><%= current_user.name %></span>

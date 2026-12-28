@@ -2,8 +2,12 @@ Rails.application.routes.draw do
   root "home#index"
   get "profiles/edit"
   get "profiles/update"
+  get "profiles/show"
   get "accounts/show"
-  devise_for :users
+  devise_for :users,
+    controllers: {
+      registrations: "users/registrations"
+    }
 
   resource :account, only: [:show]
   resource :profile, only: [:edit, :update]
