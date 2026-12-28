@@ -24,12 +24,16 @@ class Reservation < ApplicationRecord
 
   # 予約のバリデーション
   def checkin_at_must_be_today_or_later
+    return if checkin_at.blank?
+
     if checkin_at < Date.current
       errors.add(:checkin_at, "は本日以降の日付を選択してください")
     end
   end
 
   def checkout_at_must_be_after_checkin_at
+    return if checkin_at.blank? || checkout_at.blank?
+
     if checkout_at < checkin_at
       errors.add(:checkout_at, "はチェックイン日以降の日付を選択してください")
     end

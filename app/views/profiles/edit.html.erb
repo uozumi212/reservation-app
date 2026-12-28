@@ -45,20 +45,34 @@
 
           <div class="mt-8 grid grid-cols-[180px_minmax(0,1fr)] items-center gap-1">
             <%= f.label :name, "名前", class: "font-bold text-base text-zinc-900" %>
-            <%= f.text_field :name,
-                  autofocus: true,
-                  autocomplete: "name",
-                  placeholder: "名前を入力",
-                  class: "h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+            <div>
+              <%= f.text_field :name,
+                    autofocus: true,
+                    autocomplete: "name",
+                    placeholder: "名前を入力",
+                    class: "h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+                      <% if @user.errors[:name].present? %>
+                        <p class="mt-1 text-sm text-red-600">
+                          <%= @user.errors.full_messages_for(:name).first %>
+                        </p>
+                      <% end %>
+            </div>
           </div>
 
           <div class="mt-8 grid grid-cols-[180px_minmax(0,1fr)] items-center gap-1">
             <%= f.label :introduction, "自己紹介", class: "pt-2 font-bold text-base text-zinc-900" %>
-            <%= f.text_area :introduction,
-                  autofocus: true,
-                  autocomplete: "introduction",
-                  placeholder: "自己紹介を入力",
-                  class: "h-20 w-full rounded-lg border border-zinc-300 bg-white px-3 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+            <div>
+              <%= f.text_area :introduction,
+                    autofocus: true,
+                    autocomplete: "introduction",
+                    placeholder: "自己紹介を入力",
+                    class: "h-20 w-full rounded-lg border border-zinc-300 bg-white px-3 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+                      <% if @user.errors[:introduction].present? %>
+                        <p class="mt-1 text-sm text-red-600">
+                          <%= @user.errors.full_messages_for(:introduction).first %>
+                        </p>
+                      <% end %>
+            </div>
           </div>
 
           <div class="mt-8 flex justify-center gap-4">

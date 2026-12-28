@@ -5,21 +5,42 @@
     <div>
       <%= f.label :name, "施設名", class: "mb-4 block text-sm font-medium text-zinc-700" %>
       <%= f.text_field :name, autofocus: true, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+
+      <% if @room.errors[:name].present? %>
+        <p class="mt-1 text-sm text-red-600">
+          <%= @room.errors.full_messages_for(:name).first %>
+        </p>
+      <% end %>
     </div>
 
     <div>
       <%= f.label :description, "施設詳細", class: "my-2 block text-sm font-medium text-zinc-700" %>
       <%= f.text_area :description, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+      <% if @room.errors[:description].present? %>
+        <p class="mt-1 text-sm text-red-600">
+          <%= @room.errors.full_messages_for(:description).first %>
+        </p>
+      <% end %>
     </div>
 
     <div>
       <%= f.label :price, "金額", class: "my-2 block text-sm font-medium text-zinc-700" %>
       <%= f.number_field :price, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+      <% if @room.errors[:price].present? %>
+        <p class="mt-1 text-sm text-red-600">
+          <%= @room.errors.full_messages_for(:price).first %>
+        </p>
+      <% end %>
     </div>
 
     <div>
       <%= f.label :address, "住所", class: "my-2 block text-sm font-medium text-zinc-700" %>
       <%= f.text_field :address, autofocus: true, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+      <% if @room.errors[:address].present? %>
+        <p class="mt-1 text-sm text-red-600">
+          <%= @room.errors.full_messages_for(:address).first %>
+        </p>
+      <% end %>
     </div>
 
     <div>

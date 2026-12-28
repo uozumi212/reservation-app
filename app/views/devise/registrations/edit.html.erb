@@ -23,11 +23,19 @@
 
           <div class="grid grid-cols-[180px_minmax(0,1fr)] items-center gap-6">
             <%= f.label :email, "メールアドレス", class: "font-bold text-base text-zinc-900" %>
-            <%= f.email_field :email,
-                  autofocus: true,
-                  autocomplete: "email",
-                  placeholder: "メールアドレスを入力してください",
-                  class: "h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+
+            <div class="min-w-0">
+              <%= f.email_field :email,
+                    autofocus: true,
+                    autocomplete: "email",
+                    placeholder: "メールアドレスを入力してください",
+                    class: "h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+                      <% if resource.errors[:email].present? %>
+                        <p class="mt-1 text-sm text-red-600">
+                          <%= resource.errors.full_messages_for(:email).first %>
+                        </p>
+                      <% end %>
+            </div>
           </div>
 
           <div class="mt-6 grid grid-cols-[180px_minmax(0,1fr)] items-center gap-6">
@@ -36,10 +44,17 @@
               <p class="text-sm">※変更する場合のみ</p>
             </div>
 
-            <%= f.password_field :password,
-                  autocomplete: "new-password",
-                  placeholder: "変更後パスワードを入力",
-                  class: "h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+            <div class="min-w-0">
+              <%= f.password_field :password,
+                    autocomplete: "new-password",
+                    placeholder: "変更後パスワードを入力",
+                    class: "h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+                      <% if resource.errors[:password].present? %>
+                        <p class="mt-1 text-sm text-red-600">
+                          <%= resource.errors.full_messages_for(:password).first %>
+                        </p>
+                      <% end %>
+            </div>
           </div>
 
           <div class="mt-6 grid grid-cols-[180px_minmax(0,1fr)] items-center gap-6">
@@ -47,18 +62,32 @@
              <p><%= f.label :password_confirmation, "確認用パスワード", class: "text-base font-bold text-zinc-900" %></p>
              <p class="text-sm">※変更する場合のみ</p>
             </div>
-            <%= f.password_field :password_confirmation,
-                  autocomplete: "new-password",
-                  placeholder: "変更後パスワードを入力",
-                  class: "h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+            <div>
+              <%= f.password_field :password_confirmation,
+                    autocomplete: "new-password",
+                    placeholder: "変更後パスワードを入力",
+                    class: "h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+                      <% if resource.errors[:password_confirmation].present? %>
+                        <p class="mt-1 text-sm text-red-600">
+                          <%= resource.errors.full_messages_for(:password_confirmation).first %>
+                        </p>
+                      <% end %>
+            </div>
           </div>
 
           <div class="mt-6 grid grid-cols-[180px_minmax(0,1fr)] items-center gap-6">
             <%= f.label :current_password, "現在のパスワード", class: "font-bold text-base text-zinc-900" %>
-            <%= f.password_field :current_password,
-                  autocomplete: "current-password",
-                  placeholder: "現在のパスワードを入力",
-                  class: "h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+            <div>
+              <%= f.password_field :current_password,
+                    autocomplete: "current-password",
+                    placeholder: "現在のパスワードを入力",
+                    class: "h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+                      <% if resource.errors[:current_password].present? %>
+                        <p class="mt-1 text-sm text-red-600">
+                          <%= resource.errors.full_messages_for(:current_password).first %>
+                        </p>
+                      <% end %>
+            </div>
           </div>
 
           <div class="mt-8 flex justify-center gap-4">
@@ -73,5 +102,3 @@
     </section>
   </div>
 </div>
-
-  <%= render "devise/shared/error_messages", resource: resource %>

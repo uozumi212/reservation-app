@@ -4,11 +4,11 @@
 
   <div class="mx-auto max-w-7xl px-4 py-4">
     <% if @reservations.any? %>
-      <div class="">
+      <div>
         <% @reservations.each do |reservation| %>
-          <div class="relative flex overflow-visible rounded-2xl border border-zinc-200 bg-orange-50 shadow-lg">
-            <div class="w-4/12 shrink-0 overflow-hidden rounded-l-2xl">
-              <%= link_to room_path(reservation.room), class: "block overflow-hidden rounded-t-2xl" do %>
+          <div class="mt-4 relative flex overflow-visible rounded-2xl border border-zinc-200 bg-orange-50 shadow-lg">
+            <div class="w-4/12 shrink-0 overflow-hidden">
+              <%= link_to room_path(reservation.room), class: "block overflow-hidden rounded-t-md rounded-b-md" do %>
                 <% if reservation.room.image.attached? %>
                   <%= image_tag reservation.room.image,
                         alt: reservation.room.name,
