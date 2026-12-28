@@ -1,0 +1,52 @@
+<h1 class="mb-8 text-3xl text-center text-zinc-700">
+  再予約する
+</h1>
+<div class="mx-auto max-w-2xl rounded-2xl border border-zinc-200 bg-white shadow-lg">
+  <% if @room.image.attached? %>
+    <%= image_tag @room.image,
+          alt: @room.name,
+          class: "h-52 w-full object-cover" %>
+  <% else %>
+    <%= image_tag "default_hotel.jpg",
+          alt: "施設画像",
+          class: "h-52 w-full bg-zinc-100 object-cover" %>
+  <% end %>
+  <%= form_with  model: [@room, @reservation], html: { multipart: true }, class: "p-4 space-y-5" do |f| %>
+
+    <h2 class="text-2xl text-zinc-900">
+       <%= link_to room_path(@room) do %>
+        <%= @room.name %>
+       <% end %>
+    </h2>
+
+    <div class="mt-2">
+      <p class="text-zinc-600 text-md">
+        <%= @room.address.presence %>
+      </p>
+    </div>
+
+    <p class="mt-4 line-clamp-3 text-lg text-zinc-700">
+      <%= @room.description.presence %>
+    </p>
+
+    <div>
+      <%= f.label :checkin_at, "チェックイン", class: "mb-4 block text-sm font-medium text-zinc-700" %>
+      <%= f.date_field :checkin_at, autofocus: true, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+    </div>
+
+    <div>
+      <%= f.label :checkout_at, "チェックアウト", class: "my-2 block text-sm font-medium text-zinc-700" %>
+      <%= f.date_field :checkout_at, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+    </div>
+
+    <div>
+      <%= f.label :guest_count, "人数", class: "my-2 block text-sm font-medium text-zinc-700" %>
+      <%= f.number_field :guest_count, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+    </div>
+
+    <%= f.submit "再予約する", class: "w-full rounded-lg bg-red-500 mt-4 px-4 py-2.5 font-semibold text-white cursor-pointer" %>
+    <%= link_to "キャンセル",
+          reservations_path,
+          class: "block w-full rounded-lg border border-gray-300 px-4 py-3 text-center font-semibold text-gray-600 hover:bg-gray-100" %>
+    <% end %>
+</div>

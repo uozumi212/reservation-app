@@ -6,56 +6,92 @@
     <% if @reservations.any? %>
       <div class="">
         <% @reservations.each do |reservation| %>
-          <div class="flex h-full overflow-hidden rounded-2xl border border-zinc-200 bg-orange-50 shadow-lg">
-            <% if reservation.room.image.attached? %>
-              <%= image_tag reservation.room.image,
-                    alt: reservation.room.name,
-                    class: "h-52 w-4/12 object-cover" %>
-            <% else %>
-              <%= image_tag "default_hotel.jpg",
-                    alt: "施設画像",
-                    class: "h-52 w-full bg-zinc-100 object-cover" %>
-            <% end %>
+          <div class="relative flex overflow-visible rounded-2xl border border-zinc-200 bg-orange-50 shadow-lg">
+            <div class="w-4/12 shrink-0 overflow-hidden rounded-l-2xl">
+              <%= link_to room_path(reservation.room), class: "block overflow-hidden rounded-t-2xl" do %>
+                <% if reservation.room.image.attached? %>
+                  <%= image_tag reservation.room.image,
+                        alt: reservation.room.name,
+                        class: "h-52 w-full object-cover" %>
+                <% else %>
+                  <%= image_tag "default_hotel.jpg",
+                        alt: "施設画像",
+                        class: "h-52 w-full object-cover" %>
+                <% end %>
+              <% end %>
+            </div>
 
-            <div class="flex ml-12 mt-2">
+            <div class="flex min-w-0 flex-1 gap-8 p-4 justify-between">
               <div>
-                  <p class="line-clamp-3 text-md text-zinc-700">施設名</p>
-                   <%= link_to reservations_path do %>
-                     <p class="text-2xl text-blue-500"><%= reservation.room.name %></p>
-                   <% end %>
+                <p class="text-sm text-zinc-700">施設名</p>
 
-                <p class="mt-4 line-clamp-3 text-md text-zinc-700">紹介文</p>
-                <p><%= reservation.room.description.presence %></p>
+                <%= link_to room_path(reservation.room) do %>
+                  <p class="text-2xl text-blue-500">
+                    <%= reservation.room.name %>
+                  </p>
+                <% end %>
 
-                <div class="mt-4">
-                  <p class="line-clamp-3 text-md text-zinc-700">合計料金</p>
-                    <p class="text-2xl font-semibold text-red-400">
-                      <%= number_to_currency(
-                            reservation.total_amount,
-                            unit: "¥",
-                            format: "%u%n",
-                            precision: 0
-                          ) %>
-                    </p>
+                <p class="mt-4 text-sm text-zinc-700">紹介文</p>
+                <p>
+                  <%= reservation.room.description.presence %>
+                </p>
+
+                <p class="mt-4 text-sm text-zinc-700">合計料金</p>
+                <p class="text-2xl font-semibold text-red-400">
+                  <%= number_to_currency(
+                        reservation.total_amount,
+                        unit: "¥",
+                        format: "%u%n",
+                        precision: 0
+                      ) %>
+                </p>
               </div>
-             </div>
-              <div class="ml-12">
-                <p class="line-clamp-3 text-md text-zinc-700">チェックイン</p>
-                 <p><%= reservation.checkin_at.strftime("%Y/%m/%d") %></p>
 
-                 <p class="mt-4 line-clamp-3 text-md text-zinc-700">チェックアウト</p>
-                  <p><%= reservation.checkout_at.strftime("%Y/%m/%d")  %></p>
+              <div>
+                <p class="text-sm text-zinc-700">チェックイン</p>
+                <p><%= reservation.checkin_at.strftime("%Y/%m/%d") %></p>
 
-                  <p class="mt-4 line-clamp-3 text-md text-zinc-700">予約確定日時</p>
-                   <p><%= reservation.created_at.strftime("%Y/%m/%d %H:%M")  %></p>
+                <p class="mt-4 text-sm text-zinc-700">チェックアウト</p>
+                <p><%= reservation.checkout_at.strftime("%Y/%m/%d") %></p>
+
+                <p class="mt-4 text-sm text-zinc-700">予約確定日時</p>
+                <p><%= reservation.created_at.strftime("%Y/%m/%d %H:%M") %></p>
               </div>
-                <div class="ml-8 mt-2">
-                  <%= link_to "詳細はこちら",
-                        reservations_path,
-                        class: "block rounded-lg border border-red-300 bg-orange-500 px-4 py-4.5 text-center text-white transition" %>
+
+              <div class="relative ml-auto shrink-0">
+                <details>
+                  <summary
+                    class="flex cursor-pointer list-none select-none items-center rounded-lg p-2 text-zinc-900 hover:bg-zinc-100 [&::-webkit-details-marker]:hidden"
+                    aria-label="予約メニューを開く">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke-width="2"
+                         stroke="currentColor"
+                         class="block h-8 w-8 shrink-0 text-zinc-900">
+                      <path stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                  </summary>
+
+                  <div class="absolute right-0 top-full z-50 mt-2 w-48 rounded-xl border border-zinc-200 bg-white py-2 shadow-lg">
+                    <%= link_to "再予約",
+                          edit_room_reservation_path(reservation.room, reservation),
+                          class: "block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-100" %>
+
+                    <%= button_to "予約を削除",
+                          reservation_path(reservation),
+                          method: :delete,
+                          data: { turbo_confirm: "この予約を削除しますか？" },
+                          class: "block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-100" %>
+                  </div>
+                </details>
               </div>
             </div>
           </div>
+
         <% end %>
       </div>
     <% else %>

@@ -16,7 +16,7 @@ Rails.application.routes.draw do
       get :mine
     end
 
-    resources :reservations, only: [:new, :create] do
+    resources :reservations, only: [:new, :create, :edit, :update] do
       collection do
         post :confirm
       end

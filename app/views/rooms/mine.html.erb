@@ -1,43 +1,82 @@
-<div class="mx-auto max-w-7xl px-4 py-8">
+<div class="mx-auto max-w-7xl px-4 py-4">
   <div class="mb-8 flex items-center justify-between">
-    <h1 class="text-2xl font-bold text-zinc-900">
-      自分が登録した施設
+    <h1 class="text-3xl text-zinc-800">
+      登録済み施設一覧
     </h1>
-
-    <%= link_to "施設を登録",
-          new_room_path,
-          class: "rounded-lg bg-black px-4 py-2 font-semibold text-white hover:bg-zinc-800" %>
   </div>
 
   <% if @rooms.any? %>
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       <% @rooms.each do |room| %>
-        <div class="overflow-hidden rounded-2xl border bg-white shadow">
-          <% if room.image.attached? %>
-            <%= image_tag room.image,
-                  class: "h-48 w-full object-cover",
-                  alt: room.name %>
-          <% else %>
-            <%= image_tag "default_hotel.jpg",
-                  class: "h-48 w-full object-cover",
-                  alt: "施設画像" %>
+        <div class="relative overflow-visible rounded-2xl border bg-white shadow">
+          <%= link_to room_path(room), class: "block overflow-hidden rounded-t-2xl" do %>
+            <% if room.image.attached? %>
+              <%= image_tag room.image,
+                    class: "h-48 w-full object-cover",
+                    alt: room.name %>
+            <% else %>
+              <%= image_tag "default_hotel.jpg",
+                    class: "h-48 w-full object-cover",
+                    alt: "施設画像" %>
+            <% end %>
           <% end %>
 
-          <div class="p-5">
-            <h2 class="text-xl font-bold">
-              <%= room.name %>
-            </h2>
+          <div class="p-4 flex justify-between">
+            <div>
+              <p>施設名</p>
+              <h2 class="text-xl">
+                <%= link_to room.name, room_path(room), class: "text-blue-500" %>
+              </h2>
 
-            <p class="mt-2 text-zinc-600">
-              <%= room.address %>
-            </p>
+              <p class="mt-4 text-sm text-zinc-700">紹介文</p>
+              <p><%= room.description %></p>
 
-            <div class="mt-4 flex gap-2">
-              <%= link_to "詳細", room_path(room),
-                    class: "rounded-lg border px-3 py-2" %>
+              <p class="mt-4 text-sm text-zinc-600">料金</p>
+              <p class="text-2xl font-semibold text-red-400">
+                <%= number_to_currency(
+                      room.price,
+                      unit: "¥",
+                      format: "%u%n",
+                      precision: 0
+                    ) %>~
+              </p>
 
-              <%= link_to "編集", edit_room_path(room),
-                    class: "rounded-lg bg-black px-3 py-2 text-white" %>
+
+              <p class="mt-4 text-sm text-zinc-600">作成日</p>
+              <p><%= room.created_at.strftime("%Y/%m/%d") %></p>
+            </div>
+
+
+            <div class="relative ml-auto shrink-0">
+              <details>
+                <summary
+                  class="flex cursor-pointer list-none select-none items-center rounded-lg p-2 text-zinc-900 hover:bg-zinc-100 [&::-webkit-details-marker]:hidden"
+                  aria-label="予約メニューを開く">
+
+                  <svg xmlns="http://www.w3.org/2000/svg"
+                       fill="none"
+                       viewBox="0 0 24 24"
+                       stroke-width="2"
+                       stroke="currentColor"
+                       class="block h-8 w-8 shrink-0 text-zinc-900">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                  </svg>
+                </summary>
+
+                <div class="absolute right-0 top-full z-50 mt-2 w-48 rounded-xl border border-zinc-200 bg-white py-2 shadow-lg">
+                  <%= link_to "編集",
+                        edit_room_path(room),
+                        class: "block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-100" %>
+
+                  <%= button_to "施設を削除",
+                        room_path(room),
+                        method: :delete,
+                        data: { turbo_confirm: "この予約を削除しますか？" },
+                        class: "block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-100" %>
+                </div>
+              </details>
             </div>
           </div>
         </div>

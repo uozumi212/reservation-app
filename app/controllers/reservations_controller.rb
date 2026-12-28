@@ -1,9 +1,27 @@
 class ReservationsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_room, only: [:new, :confirm, :create]
+  before_action :set_room, only: [:new, :confirm, :create, :edit, :update]
+  before_action :set_reservation, only: [:edit, :update]
+
+  def index
+    @reservations = current_user.reservations
+                                .includes(:room)
+                                .order(created_at: :desc)
+  end
 
   def new
     @reservation = current_user.reservations.build(room: @room)
+  end
+
+  def edit
+  end
+
+  def update
+    if @reservation.update(reservation_params)
+      redirect_to reservations_path, notice: "予約を更新しました"
+    else
+      render :edit, status: :unprocessable_entity
+    end
   end
 
   def confirm
@@ -29,12 +47,6 @@ class ReservationsController < ApplicationController
     end
   end
 
-  def index
-    @reservations = current_user.reservations
-                                .includes(:room)
-                                .order(created_at: :desc)
-  end
-
   def destroy
     reservation = current_user.reservations.find(params[:id])
     reservation.destroy
@@ -48,6 +60,13 @@ class ReservationsController < ApplicationController
 
   def set_room
     @room = Room.find(params[:room_id])
+  end
+
+  def set_reservation
+    @reservation = current_user.reservations.find_by!(
+      id: params[:id],
+      room: @room
+    )
   end
 
   def reservation_params
