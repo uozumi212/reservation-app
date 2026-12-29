@@ -1,3 +1,5 @@
+<%= render "shared/flash" %>
+
 <div class="mx-auto max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-lg">
   <h1 class="mb-6 text-2xl font-bold text-zinc-950">新規登録</h1>
 
@@ -9,21 +11,41 @@
     <div>
       <%= f.label :name, "名前", class: "mb-2 block text-sm font-medium text-zinc-700" %>
       <%= f.text_field :name, autofocus: true, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+      <% if resource.errors[:name].present? %>
+        <p class="mt-1 text-sm text-red-600">
+          <%= resource.errors.full_messages_for(:name).first %>
+        </p>
+      <% end %>
     </div>
 
     <div>
       <%= f.label :email, "メールアドレス", class: "mb-2 block text-sm font-medium text-zinc-700" %>
       <%= f.email_field :email, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+      <% if resource.errors[:email].present? %>
+        <p class="mt-1 text-sm text-red-600">
+          <%= resource.errors.full_messages_for(:email).first %>
+        </p>
+      <% end %>
     </div>
 
     <div>
       <%= f.label :password, "パスワード", class: "mb-2 block text-sm font-medium text-zinc-700" %>
       <%= f.password_field :password, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+      <% if resource.errors[:password].present? %>
+        <p class="mt-1 text-sm text-red-600">
+          <%= resource.errors.full_messages_for(:password).first %>
+        </p>
+      <% end %>
     </div>
 
     <div>
       <%= f.label :password_confirmation, "確認用パスワード", class: "mb-2 block text-sm font-medium text-zinc-700" %>
       <%= f.password_field :password_confirmation, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+      <% if resource.errors[:password_confirmation].present? %>
+        <p class="mt-1 text-sm text-red-600">
+          <%= resource.errors.full_messages_for(:password_confirmation).first %>
+        </p>
+      <% end %>
     </div>
 
     <%= f.submit "登録", class: "w-full rounded-lg bg-black px-4 py-2.5 font-semibold text-white hover:bg-zinc-800" %>

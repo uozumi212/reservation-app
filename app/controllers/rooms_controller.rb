@@ -42,7 +42,7 @@ class RoomsController < ApplicationController
   end
 
   def show
-    @reservation = current_user&.reservations&.build(room: @room)
+    @reservation = current_user.reservations.build(room: @room) if current_user
   end
 
   def new
@@ -81,11 +81,20 @@ class RoomsController < ApplicationController
   private
 
   def set_room
-    @room = current_user.rooms.find(params[:id])
+    @room = Room.find(params[:id])
   end
 
   def set_owned_room
-    @room = current_user.rooms.find(params[:id])
+    @room = Room.find_by(id: params[:id])
+
+    unless @room
+      redirect_to rooms_path, alert: "施設が見つかりません"
+      return
+    end
+
+    unless @room.user_id === current_user.id
+      redirect_to room_path(@room), alert: "この施設を編集できる権限がありません"
+    end
   end
 
   def room_params

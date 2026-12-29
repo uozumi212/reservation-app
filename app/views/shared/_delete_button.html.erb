@@ -1,0 +1,78 @@
+<div
+  data-confirm-modal-target="modal"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+  aria-hidden="true"
+>
+  <div class="w-full max-w-lg rounded-xl bg-white shadow-2xl">
+    <div class="flex border-b border-zinc-200 px-6 py-4">
+      <h2 class="text-lg font-bold text-zinc-900">
+        削除確認
+      </h2>
+      <div class="flex items-center ml-4 text-md">
+        <p
+          data-confirm-modal-target="url"
+          class="break-all text-sm text-blue-600"
+        ></p>
+      </div>
+    </div>
+
+    <div class="space-y-4 px-6 py-6">
+      <div data-confirm-modal-target="imageRow">
+        <img
+          data-confirm-modal-target="image"
+          class="h-40 w-full rounded-lg object-cover"
+          alt=""
+        >
+      </div>
+
+      <dl class="space-y-3 text-sm">
+        <div data-confirm-modal-target="nameRow">
+          <dt class="font-semibold text-zinc-500">施設名</dt>
+          <dd data-confirm-modal-target="name" class="text-lg text-zinc-900"></dd>
+        </div>
+
+        <div data-confirm-modal-target="priceRow">
+          <dt class="font-semibold text-zinc-500">料金</dt>
+          <dd data-confirm-modal-target="price" class="text-xl font-bold text-red-500"></dd>
+        </div>
+
+        <div data-confirm-modal-target="checkinAtRow">
+          <dt class="font-semibold text-zinc-500">チェックイン</dt>
+          <dd data-confirm-modal-target="checkinAt" class="text-lg text-zinc-900"></dd>
+        </div>
+
+        <div data-confirm-modal-target="checkoutAtRow">
+          <dt class="font-semibold text-zinc-500">チェックアウト</dt>
+          <dd data-confirm-modal-target="checkoutAt" class="text-lg text-zinc-900"></dd>
+        </div>
+
+        <div data-confirm-modal-target="guestCountRow">
+          <dt class="font-semibold text-zinc-500">人数</dt>
+          <dd data-confirm-modal-target="guestCount" class="text-lg text-zinc-900"></dd>
+        </div>
+      </dl>
+
+      <p class="font-semibold text-red-600">
+        よろしければ削除ボタンを押してください。
+      </p>
+    </div>
+
+    <div class="flex justify-end gap-3 border-t border-zinc-200 px-6 py-4">
+      <button
+        type="button"
+        data-action="confirm-modal#close"
+        class="rounded-lg border border-zinc-300 px-4 py-2 text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+      >
+        キャンセル
+      </button>
+
+      <button
+        type="button"
+        data-action="confirm-modal#submit"
+        class="rounded-lg bg-red-600 px-4 py-2 text-white hover:bg-red-700 cursor-pointer"
+      >
+        削除する
+      </button>
+    </div>
+  </div>
+</div>

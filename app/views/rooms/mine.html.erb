@@ -1,4 +1,9 @@
-<div class="mx-auto max-w-7xl px-4 py-4">
+<%= render "shared/flash" %>
+
+<div
+  class="mx-auto max-w-7xl px-4 py-4"
+  data-controller="confirm-modal"
+>
   <div class="mb-8 flex items-center justify-between">
     <h1 class="text-3xl text-zinc-800">
       登録済み施設一覧
@@ -47,8 +52,12 @@
             </div>
 
 
-            <div class="relative ml-auto shrink-0">
-              <details>
+            <div
+              class="relative ml-auto shrink-0"
+              data-controller="dropdown"
+              data-action="click->dropdown#close click@window->dropdown#closeOnOutside"
+            >
+               <details data-dropdown-target="details">
                 <summary
                   class="flex cursor-pointer list-none select-none items-center rounded-lg p-2 text-zinc-900 hover:bg-zinc-100 [&::-webkit-details-marker]:hidden"
                   aria-label="予約メニューを開く">
@@ -68,13 +77,38 @@
                 <div class="absolute right-0 z-50 mt-2 w-48 rounded-xl border border-zinc-200 bg-white py-2 shadow-lg">
                   <%= link_to "編集",
                         edit_room_path(room),
-                        class: "block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-100" %>
+                        class: "block text-center w-full px-4 py-2 text-base text-zinc-700 hover:bg-zinc-100 cursor-pointer" %>
 
-                  <%= button_to "施設を削除",
-                        room_path(room),
-                        method: :delete,
-                        data: { turbo_confirm: "この予約を削除しますか？" },
-                        class: "block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-100" %>
+                        <%= button_to "削除",
+                            room_path(room),
+                            method: :delete,
+                            class: "block w-full px-4 py-2 text-base text-zinc-700 hover:bg-zinc-100 cursor-pointer",
+                            form: {
+                              data: {
+                                action: "click->dropdown#close submit->confirm-modal#open",
+
+                                confirm_message:
+                                  "「#{room.name}」を削除してよろしいですか？",
+
+                                confirm_url: room_url(room),
+
+                                confirm_data: {
+                                  name: room.name,
+                                  price: number_to_currency(
+                                    room.price,
+                                    unit: "¥",
+                                    format: "%u%n",
+                                    precision: 0
+                                  ),
+                                  url: room_url(room),
+                                  image_url: (
+                                    room.image.attached? ?
+                                      url_for(room.image) :
+                                      asset_path("default_hotel.jpg")
+                                  )
+                                }.to_json
+                              }
+                        } %>
                 </div>
               </details>
             </div>
@@ -87,4 +121,5 @@
       登録した施設はありません。
     </p>
   <% end %>
+  <%= render "shared/delete_button", room: @room %>
 </div>

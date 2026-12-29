@@ -1,8 +1,13 @@
+  <%= render "shared/flash" %>
+
   <div class="mb-8 flex items-center justify-between">
     <h1 class="text-2xl font-bold text-zinc-900">予約済み一覧</h1>
   </div>
 
-  <div class="mx-auto max-w-7xl px-4 py-4">
+  <div
+    class="mx-auto max-w-7xl px-4 py-4"
+    data-controller="confirm-modal"
+  >
     <% if @reservations.any? %>
       <div>
         <% @reservations.each do |reservation| %>
@@ -58,8 +63,12 @@
                 <p><%= reservation.created_at.strftime("%Y/%m/%d %H:%M") %></p>
               </div>
 
-              <div class="relative ml-auto shrink-0">
-                <details>
+              <div
+                class="relative ml-auto shrink-0"
+                data-controller="dropdown"
+                 data-action="click->dropdown#close click@window->dropdown#closeOnOutside"
+              >
+                 <details data-dropdown-target="details">
                   <summary
                     class="flex cursor-pointer list-none select-none items-center rounded-lg p-2 text-zinc-900 hover:bg-zinc-100 [&::-webkit-details-marker]:hidden"
                     aria-label="予約メニューを開く">
@@ -79,13 +88,41 @@
                   <div class="absolute right-0 z-50 mt-2 w-48 rounded-xl border border-zinc-200 bg-white py-2 shadow-lg">
                     <%= link_to "再予約",
                           edit_room_reservation_path(reservation.room, reservation),
-                          class: "block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-100" %>
+                          class: "text-center w-full block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-100" %>
 
                     <%= button_to "予約を削除",
                           reservation_path(reservation),
+                          class: "w-full block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-100 cursor-pointer",
                           method: :delete,
-                          data: { turbo_confirm: "この予約を削除しますか？" },
-                          class: "block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-100" %>
+                          form: {
+                            data: {
+                              action: "click->dropdown#close submit->confirm-modal#open",
+
+                              confirm_message:
+                                "「#{reservation.room.name}」を削除してよろしいですか？",
+
+                              confirm_url: reservation_url(reservation),
+
+                              confirm_data: {
+                                name: reservation.room.name,
+                                price: number_to_currency(
+                                  reservation.room.price,
+                                  unit: "¥",
+                                  format: "%u%n",
+                                  precision: 0
+                                ),
+                                checkin_at: reservation.checkin_at.strftime("%Y/%m/%d"),
+                                checkout_at: reservation.checkout_at.strftime("%Y/%m/%d"),
+                                guest_count: reservation.guest_count,
+                                url: reservation_url(reservation),
+                                image_url: (
+                                  reservation.room.image.attached? ?
+                                    url_for(reservation.room.image) :
+                                    asset_path("default_hotel.jpg")
+                                )
+                              }.to_json
+                            }
+                          } %>
                   </div>
                 </details>
               </div>
@@ -99,4 +136,5 @@
         登録されている施設はありません。
       </p>
     <% end %>
+    <%= render "shared/delete_button", room: @room %>
   </div>

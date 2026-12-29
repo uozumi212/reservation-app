@@ -34,7 +34,7 @@ class Reservation < ApplicationRecord
   def checkout_at_must_be_after_checkin_at
     return if checkin_at.blank? || checkout_at.blank?
 
-    if checkout_at < checkin_at
+    if checkout_at <= checkin_at
       errors.add(:checkout_at, "はチェックイン日以降の日付を選択してください")
     end
   end

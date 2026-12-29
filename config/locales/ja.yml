@@ -1,8 +1,4 @@
 ja:
-  devise:
-    registrations:
-      updated: "アカウントを更新しました"
-      signed_up: "アカウントを登録しました"
   activerecord:
     models:
       user: ユーザー
@@ -25,6 +21,30 @@ ja:
         guest_count: 人数
         checkin_at: チェックイン
         checkout_at: チェックアウト
+    errors:
+      models:
+        user:
+          attributes:
+            email:
+              taken: "はすでに登録されています"
+
+  devise:
+    failure:
+      user:
+        invalid: "メールアドレスまたはパスワードが正しくありません。"
+        not_found_in_database: "メールアドレスまたはパスワードが正しくありません。"
+      invalid: "メールアドレスまたはパスワードが正しくありません。"
+      unauthenticated: "ログインしてください。"
+      not_found_in_database: "メールアドレスまたはパスワードが正しくありません。"
+      locked: "アカウントがロックされています。"
+      timeout: "セッションの有効期限が切れました。もう一度ログインしてください。"
+    sessions:
+      signed_in: "ログインしました"
+      signed_out: "ログアウトしました"
+      already_signed_out: "すでにログアウトしています"
+    registrations:
+      updated: "アカウントを更新しました"
+      signed_up: "アカウントを登録しました"
   errors:
     format: "%{attribute}%{message}"
 
@@ -32,8 +52,10 @@ ja:
       blank: "を入力してください"
       required: "を入力してください"
       invalid: "は不正な値です"
+      taken: "はすでに使用されています"
       confirmation: "が一致しません"
       too_short: "は%{count}文字以上で入力してください"
       too_long: "は%{count}文字以内で入力してください"
       not_a_number: "は数値で入力してください"
       greater_than: "は %{count}より大きい値にしてください"
+      greater_than_or_equal_to: "は%{count}¥以上で入力してください"

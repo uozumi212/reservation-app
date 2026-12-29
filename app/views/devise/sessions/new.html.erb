@@ -5,11 +5,21 @@
     <div>
       <%= f.label :email, "メールアドレス", class: "mb-2 block text-sm font-medium text-zinc-700" %>
       <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+      <% if resource.errors[:email].present? %>
+        <p class="mt-1 text-sm text-red-600">
+          <%= resource.errors.full_messages_for(:email).first %>
+        </p>
+      <% end %>
     </div>
 
     <div>
       <%= f.label :password, "パスワード", class: "mb-2 block text-sm font-medium text-zinc-700" %>
       <%= f.password_field :password, autocomplete: "current-password", class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+      <% if resource.errors[:password].present? %>
+        <p class="mt-1 text-sm text-red-600">
+          <%= resource.errors.full_messages_for(:password).first %>
+        </p>
+      <% end %>
     </div>
 
     <% if devise_mapping.rememberable? %>

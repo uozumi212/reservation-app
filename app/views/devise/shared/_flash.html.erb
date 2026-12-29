@@ -1,0 +1,21 @@
+<% flash.each do |type, message| %>
+  <% next if message.blank? %>
+
+  <% color_class =
+       case type.to_sym
+       when :notice
+         "border-green-300 bg-green-50 text-green-700"
+       when :alert, :error
+         "border-red-300 bg-red-50 text-red-700"
+       else
+         "border-zinc-300 bg-zinc-50 text-zinc-700"
+       end
+  %>
+
+  <div
+    class="mx-auto my-4 max-w-2xl rounded-lg border px-4 py-3 <%= color_class %>"
+    role="alert"
+  >
+    <%= message %>
+  </div>
+<% end %>
