@@ -1,7 +1,7 @@
 class ReservationsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_room, only: [:new, :confirm, :create, :edit, :update]
-  before_action :set_reservation, only: [:edit, :update]
+  before_action :set_room, only: [ :new, :confirm, :create, :edit, :update ]
+  before_action :set_reservation, only: [ :edit, :update ]
 
   def index
     @reservations = current_user.reservations
@@ -25,6 +25,11 @@ class ReservationsController < ApplicationController
   end
 
   def confirm
+    if request.get?
+      redirect_to room_path(@room)
+      return
+    end
+
     @reservation = current_user.reservations.build(reservation_params)
     @reservation.room = @room
 
@@ -84,5 +89,4 @@ class ReservationsController < ApplicationController
 
     @payment_amount = @room.price.to_i * @nights * @reservation.guest_count.to_i
   end
-
 end

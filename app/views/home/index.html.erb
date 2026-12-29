@@ -8,21 +8,26 @@
           Stay somewhere special
         </p>
 
-        <h1 class="max-w-xl text-4xl font-bold leading-tight tracking-tight text-zinc-950 sm:text-6xl">
+        <h1
+          class="
+            max-w-xl text-4xl font-bold leading-tight tracking-tight text-zinc-950
+            sm:text-6xl
+          "
+        >
           次の旅に、<br>
           <span class="text-zinc-500">ちょうどいい宿を。</span>
         </h1>
 
         <p class="mt-6 max-w-lg text-lg leading-8 text-zinc-600">
-          ホテルや旅館、貸切の宿をかんたんに探して予約できるサービスです。
-          旅の目的や気分に合わせて、あなたに合う滞在先を見つけましょう。
+          ホテルや旅館、貸切の宿をかんたんに探して予約できるサービスです。 旅の目的や気分に合わせて、あなたに合う滞在先を見つけましょう。
         </p>
 
         <div class="mt-8 flex flex-wrap gap-3">
           <% if !user_signed_in? %>
             <%= link_to "ログイン",
-                        new_user_session_path,
-                        class: "rounded-lg border border-zinc-300 px-6 py-3 font-semibold text-zinc-900 transition hover:border-black hover:bg-zinc-50" %>
+            new_user_session_path,
+            class:
+              "rounded-lg border border-zinc-300 px-6 py-3 font-semibold text-zinc-900 transition hover:border-black hover:bg-zinc-50" %>
           <% end %>
         </div>
 
@@ -32,12 +37,14 @@
           <%= form_with url: search_rooms_path, method: :get, local: true,
                         class: "mt-3 flex flex-col gap-3 sm:flex-row" do |f| %>
             <%= f.search_field :area,
-                  placeholder: "エリア名を入力",
-                  value: params[:area],
-                  class: "min-w-0 flex-1 rounded-lg border border-zinc-300 bg-white px-4 py-3 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+                           placeholder: "エリア名を入力",
+                           value: params[:area],
+                           class:
+                             "min-w-0 flex-1 rounded-lg border border-zinc-300 bg-white px-4 py-3 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
 
             <%= f.submit "検索",
-                  class: "rounded-lg bg-black px-6 py-3 font-semibold text-white transition hover:bg-zinc-800 cursor-pointer" %>
+                     class:
+                       "rounded-lg bg-black px-6 py-3 font-semibold text-white transition hover:bg-zinc-800 cursor-pointer" %>
           <% end %>
         </div>
       </div>
@@ -45,10 +52,15 @@
       <div class="relative">
         <div class="overflow-hidden rounded-3xl bg-zinc-100 shadow-xl">
           <%= image_tag "https://images.unsplash.com/photo-1652161854125-1f5289c13eac?auto=format&fit=crop&w=1400&q=85",
-                        alt: "落ち着いたホテルの客室",
-                        class: "h-[440px] w-full object-cover" %>
+          alt: "落ち着いたホテルの客室",
+          class: "h-[440px] w-full object-cover" %>
         </div>
-        <div class="absolute -bottom-6 left-6 max-w-xs rounded-2xl bg-black p-5 text-white shadow-xl sm:left-10">
+        <div
+          class="
+            absolute -bottom-6 left-6 max-w-xs rounded-2xl bg-black p-5 text-white shadow-xl
+            sm:left-10
+          "
+        >
           <p class="text-xs uppercase tracking-widest text-zinc-400">Find your stay</p>
           <p class="mt-2 text-lg font-semibold">心地よく過ごせる場所を、もっと身近に。</p>
         </div>
@@ -67,10 +79,14 @@
       </div>
 
       <div class="mt-10 grid gap-6 md:grid-cols-3">
-        <article class="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
+        <article
+          class="
+            overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm
+          "
+        >
           <%= image_tag "https://images.unsplash.com/photo-1630999295881-e00725e1de45?auto=format&fit=crop&w=900&q=85",
-                        alt: "温かみのあるホテルの客室",
-                        class: "h-56 w-full object-cover" %>
+          alt: "温かみのあるホテルの客室",
+          class: "h-56 w-full object-cover" %>
           <div class="p-5">
             <p class="text-sm text-zinc-500">Relaxing stay</p>
             <h3 class="mt-2 text-xl font-semibold text-zinc-950">ゆっくり休める部屋</h3>
@@ -78,10 +94,14 @@
           </div>
         </article>
 
-        <article class="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
+        <article
+          class="
+            overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm
+          "
+        >
           <%= image_tag "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85",
-                        alt: "リゾートホテルのプール",
-                        class: "h-56 w-full object-cover" %>
+          alt: "リゾートホテルのプール",
+          class: "h-56 w-full object-cover" %>
           <div class="p-5">
             <p class="text-sm text-zinc-500">Weekend trip</p>
             <h3 class="mt-2 text-xl font-semibold text-zinc-950">思い出をつくる旅</h3>
@@ -89,10 +109,14 @@
           </div>
         </article>
 
-        <article class="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
+        <article
+          class="
+            overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm
+          "
+        >
           <%= image_tag "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=85",
-                        alt: "自然に囲まれた宿泊施設",
-                        class: "h-56 w-full object-cover" %>
+          alt: "自然に囲まれた宿泊施設",
+          class: "h-56 w-full object-cover" %>
           <div class="p-5">
             <p class="text-sm text-zinc-500">Nature escape</p>
             <h3 class="mt-2 text-xl font-semibold text-zinc-950">自然の中で過ごす</h3>
@@ -103,12 +127,15 @@
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 lg:px-8 lg:py-24">
+  <section
+    class="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 lg:px-8 lg:py-24"
+  >
     <p class="text-sm font-semibold uppercase tracking-[0.25em] text-zinc-500">Start your next journey</p>
     <h2 class="mt-4 text-3xl font-bold text-zinc-950 sm:text-4xl">泊まりたい場所を、今日見つけよう。</h2>
     <p class="mx-auto mt-4 max-w-xl text-zinc-600">会員登録は無料。気になる宿をいつでも探せます。</p>
     <%= link_to "無料で始める",
-                new_user_registration_path,
-                class: "mt-8 inline-block rounded-lg bg-black px-7 py-3 font-semibold text-white hover:bg-zinc-800" %>
+    new_user_registration_path,
+    class:
+      "mt-8 inline-block rounded-lg bg-black px-7 py-3 font-semibold text-white hover:bg-zinc-800" %>
   </section>
 </div>

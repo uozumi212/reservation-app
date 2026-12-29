@@ -1,18 +1,15 @@
 Rails.application.routes.draw do
   root "home#index"
-  get "profiles/edit"
-  get "profiles/update"
-  get "profiles/show"
-  get "accounts/show"
+
   devise_for :users,
     controllers: {
       registrations: "users/registrations"
     }
 
-  resource :account, only: [:show]
-  resource :profile, only: [:edit, :update]
+  resource :account, only: [ :show ]
+  resource :profile, only: [ :show, :edit, :update ]
 
-  resources :reservations, only: [:index, :destroy]
+  resources :reservations, only: [ :index, :destroy ]
 
   resources :rooms do
     collection do
@@ -20,9 +17,10 @@ Rails.application.routes.draw do
       get :mine
     end
 
-    resources :reservations, only: [:new, :create, :edit, :update] do
+    resources :reservations, only: [ :new, :create, :edit, :update ] do
       collection do
         post :confirm
+        get :confirm
       end
     end
   end
@@ -33,5 +31,4 @@ Rails.application.routes.draw do
   # Render dynamic PWA files from app/views/pwa/*
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-
 end

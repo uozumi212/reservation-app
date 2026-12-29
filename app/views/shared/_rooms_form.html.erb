@@ -1,10 +1,17 @@
-<div class="mx-auto max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-lg">
+<div
+  class="
+    mx-auto max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-lg
+  "
+>
 
-  <%= form_with  model: @room, html: { multipart: true }, class: "space-y-5" do |f| %>
+  <%= form_with model: @room, html: { multipart: true }, class: "space-y-5" do |f| %>
 
     <div>
       <%= f.label :name, "施設名", class: "mb-4 block text-sm font-medium text-zinc-700" %>
-      <%= f.text_field :name, autofocus: true, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+      <%= f.text_field :name,
+                   autofocus: true,
+                   class:
+                     "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
 
       <% if @room.errors[:name].present? %>
         <p class="mt-1 text-sm text-red-600">
@@ -14,8 +21,12 @@
     </div>
 
     <div>
-      <%= f.label :description, "施設詳細", class: "my-2 block text-sm font-medium text-zinc-700" %>
-      <%= f.text_area :description, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+      <%= f.label :description,
+              "施設詳細",
+              class: "my-2 block text-sm font-medium text-zinc-700" %>
+      <%= f.text_area :description,
+                  class:
+                    "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
       <% if @room.errors[:description].present? %>
         <p class="mt-1 text-sm text-red-600">
           <%= @room.errors.full_messages_for(:description).first %>
@@ -25,7 +36,9 @@
 
     <div>
       <%= f.label :price, "金額", class: "my-2 block text-sm font-medium text-zinc-700" %>
-      <%= f.number_field :price, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+      <%= f.number_field :price,
+                     class:
+                       "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
       <% if @room.errors[:price].present? %>
         <p class="mt-1 text-sm text-red-600">
           <%= @room.errors.full_messages_for(:price).first %>
@@ -35,7 +48,10 @@
 
     <div>
       <%= f.label :address, "住所", class: "my-2 block text-sm font-medium text-zinc-700" %>
-      <%= f.text_field :address, autofocus: true, class: "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
+      <%= f.text_field :address,
+                   autofocus: true,
+                   class:
+                     "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 outline-none focus:border-black focus:ring-2 focus:ring-zinc-300" %>
       <% if @room.errors[:address].present? %>
         <p class="mt-1 text-sm text-red-600">
           <%= @room.errors.full_messages_for(:address).first %>
@@ -46,9 +62,15 @@
     <div>
       <%= f.label :image, "施設画像", class: "my-2 block text-sm font-medium text-zinc-700" %>
       <%= f.file_field :image, id: "room-image", accept: "image/*", class: "sr-only" %>
-      <%= f.label :image, "画像をアップロード", for: "room-image", class: "inline-flex cursor-pointer items-center rounded-lg bg-black px-4 py-2.5 font-semibold text-white transition hover:bg-zinc-800" %>
+      <%= f.label :image,
+              "画像をアップロード",
+              for: "room-image",
+              class:
+                "inline-flex cursor-pointer items-center rounded-lg bg-black px-4 py-2.5 font-semibold text-white transition hover:bg-zinc-800" %>
     </div>
 
-    <%= f.submit "登録", class: "w-full rounded-lg bg-red-500 mt-4 px-4 py-2.5 font-semibold text-white cursor-pointer" %>
+    <%= f.submit "登録",
+             class:
+               "w-full rounded-lg bg-red-500 mt-4 px-4 py-2.5 font-semibold text-white cursor-pointer" %>
   <% end %>
 </div>

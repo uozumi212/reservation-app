@@ -1,7 +1,7 @@
 class RoomsController < ApplicationController
-  before_action :authenticate_user!, except: [:index, :search, :show]
-  before_action :set_room, only: [:show]
-  before_action :set_owned_room, only: [:edit, :update, :destroy]
+  before_action :authenticate_user!, except: [ :index, :search, :show ]
+  before_action :set_room, only: [ :show ]
+  before_action :set_owned_room, only: [ :edit, :update, :destroy ]
 
   def index
     @rooms = Room.order(created_at: :desc)
@@ -61,7 +61,6 @@ class RoomsController < ApplicationController
   end
 
   def edit
-
   end
 
   def update

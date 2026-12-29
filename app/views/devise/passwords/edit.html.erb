@@ -7,7 +7,8 @@
   <div class="field">
     <p><%= f.label :password, "New password" %></p>
     <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+      <p><em>(<%= @minimum_password_length %>
+          characters minimum)</em></p>
     <% end %>
     <p><%= f.password_field :password, autofocus: true, autocomplete: "new-password" %></p>
   </div>

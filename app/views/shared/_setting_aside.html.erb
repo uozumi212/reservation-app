@@ -1,23 +1,16 @@
-<%
-  account_active = current_page?(account_path) ||
-                   current_page?(edit_user_registration_path)
+<% account_active =
+  current_page?(account_path) || current_page?(edit_user_registration_path)
 
-  profile_active = current_page?(profiles_show_path) ||
-                   current_page?(edit_profile_path)
-%>
+profile_active = current_page?(profile_path) || current_page?(edit_profile_path) %>
 
 <aside class="w-1/4 shrink-0">
-      <nav class="overflow-hidden border border-zinc-300 bg-white">
-        <%= link_to account_path,
+  <nav class="overflow-hidden border border-zinc-300 bg-white">
+    <%= link_to account_path,
               class: "block border-b border-zinc-300 px-6 py-4 text-base #{account_active ? 'text-orange-500' : 'text-zinc-800 hover:bg-zinc-50'}",
               aria: (account_active ? { current: "page" } : {}) do %>
-          アカウント
-        <% end %>
-
-        <%= link_to profiles_show_path,
+      アカウント
+    <% end %><%= link_to profile_path,
               class: "block px-6 py-4 text-base transition #{profile_active ? 'text-orange-500' : 'text-zinc-800 hover:bg-zinc-50'}",
-              aria: (profile_active ? { current: "page" } : {})  do %>
-          プロフィール
-        <% end %>
-      </nav>
-    </aside>
+              aria: (profile_active ? { current: "page" } : {})  do %><% end %>
+  </nav>
+</aside>
