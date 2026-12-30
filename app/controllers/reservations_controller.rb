@@ -25,10 +25,10 @@ class ReservationsController < ApplicationController
   end
 
   def confirm
-    if request.get?
-      redirect_to room_path(@room)
-      return
-    end
+    # if request.get?
+    #   redirect_to room_path(@room)
+    #   return
+    # end
 
     @reservation = current_user.reservations.build(reservation_params)
     @reservation.room = @room

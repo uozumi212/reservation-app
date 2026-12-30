@@ -17,6 +17,8 @@ Rails.application.routes.draw do
       get :mine
     end
 
+    post "rooms/:room_id/reservations/confirm", to: "reservations#confirm"
+
     resources :reservations, only: [ :new, :create, :edit, :update ] do
       collection do
         post :confirm
